@@ -3,43 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Absensi GTK YAPIN 54 — MTs & MI Nurul Hidayah</title>
-  <!-- Ganti /logo.jpg sesuai nama file logo yang diunggah ke GitHub -->
-  <link rel="icon" type="image/jpg" href="/logo.jpg">
+  <title>Absensi GTK YAPIN 54</title>
+
+  <!-- Syarat PWA & Ikon -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f4c5c">
+  <link rel="icon" type="image/png" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #082830;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background-color: #082830; }
     iframe {
-      position: fixed;
-      top: 0;
-      left: 0;
       width: 100%;
       height: 100%;
       border: none;
+      display: block;
     }
   </style>
 </head>
 <body>
-  <iframe
-    id="gas-frame"
-    src=""
-    allow="geolocation *; autoplay; fullscreen; clipboard-write"
+  <!-- PENTING: allow="geolocation; autoplay" wajib ada agar GPS absensi & suara jalan di Android -->
+  <iframe 
+    src="https://script.google.com/macros/s/AKfycbwbGQKknR8TVeVjrlXlZBSY3-WOP2jPFSmlUs2BTU6yq5B_vSInEhUqqeusuhPkZEA/exec" 
+    allow="geolocation; autoplay; clipboard-write"
     allowfullscreen>
   </iframe>
 
+  <!-- Mendaftarkan Service Worker -->
   <script>
-    // Ganti URL di bawah ini dengan URL Web App GAS Absensi (berakhiran /exec)
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbwbGQKknR8TVeVjrlXlZBSY3-WOP2jPFSmlUs2BTU6yq5B_vSInEhUqqeusuhPkZEA/exec";
-
-    const query = window.location.search || "";
-    const hash = window.location.hash || "";
-    document.getElementById("gas-frame").src = GAS_URL + query + hash;
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(() => console.log('Service Worker terdaftar'))
+          .catch((err) => console.error('Gagal daftar SW:', err));
+      });
+    }
   </script>
 </body>
 </html>
